@@ -6,11 +6,11 @@
     disko = {
       url = "github:nix-community/disko/latest";
       inputs.nixpkgs.follows = "nixpkgs";
-    }
+    };
 
   };
 
-  outputs = { self, nixpkgs, ... }@inputs: {
+  outputs = { self, nixpkgs, ... }@inputs:
     let
       mkHost = {
         hostname,
@@ -25,7 +25,7 @@
           inherit username;
         };
         modules = [
-          ./hosts/${hostname}s
+          ./hosts/${hostname}
         ];
       };
     in {
@@ -36,7 +36,5 @@
           username = "mak";
         };
       };
-    }
-
-  };
-}
+    };
+  }
